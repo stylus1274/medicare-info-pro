@@ -56,6 +56,7 @@ export default function ContactClient() {
     name: "", email: "", phone: "", zip: "", reason: "general", message: "", bestTime: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -72,8 +73,10 @@ export default function ContactClient() {
 
   async function handleSubmit(ev: React.FormEvent) {
     ev.preventDefault();
+    setSubmitError("");
     const e = validate();
-    if (Object.keys(e).length > 0) { setErrors(e); return; }
+    setErrors(e);
+    if (Object.keys(e).length > 0) return;
     setSubmitting(true);
 
     const nameParts = form.name.trim().split(" ");
@@ -97,7 +100,7 @@ export default function ContactClient() {
     ];
 
     try {
-      await fetch(
+      const response = await fetch(
         `https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL_ID}/${HS_FORM_ID}`,
         {
           method: "POST",
@@ -105,12 +108,16 @@ export default function ContactClient() {
           body: JSON.stringify({ fields, context: { pageUri: window.location.href, pageName: "Contact Us" } }),
         }
       );
-    } catch (_) {
-      // silently continue — show thank-you regardless
+      if (!response.ok) throw new Error("Delivery was not confirmed.");
+      setSubmitted(true);
+      try {
+        window.dispatchEvent(new CustomEvent("mip:form-success", { detail: { form: "contact-us" } }));
+      } catch { /* Tracking must never interrupt a delivered request. */ }
+    } catch {
+      setSubmitError("We could not send your message. Please try again or call 813-699-5559.");
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitting(false);
-    setSubmitted(true);
   }
 
   return (
@@ -197,6 +204,11 @@ export default function ContactClient() {
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                    {submitError && (
+                      <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                        {submitError}
+                      </p>
+                    )}
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1">Full Name *</label>
                       <input
@@ -335,3 +347,4 @@ export default function ContactClient() {
     </>
   );
 }
+

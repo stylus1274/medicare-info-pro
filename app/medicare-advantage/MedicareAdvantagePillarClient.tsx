@@ -420,6 +420,8 @@ export default function MedicareAdvantagePillarClient() {
             {/* Plan comparison CTA */}
             <section
               id="request-plan-comparison"
+              data-cta="plan-comparison"
+              data-cta-placement="after-plan-types"
               aria-labelledby="request-plan-comparison-heading"
               className="rounded-2xl border-t-4 border-[#f5a800] bg-[#0d1f5c] p-6 sm:p-8 shadow-sm"
             >
@@ -440,6 +442,7 @@ export default function MedicareAdvantagePillarClient() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/contact/"
+                  data-track="Plan Comparison: Request"
                   className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-[#0d1f5c] hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   Request a Plan Comparison
@@ -447,6 +450,7 @@ export default function MedicareAdvantagePillarClient() {
                 </Link>
                 <a
                   href="tel:+18136995559"
+                  data-track="Plan Comparison: Call"
                   className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   <Phone size={16} className="shrink-0" aria-hidden="true" />
@@ -799,3 +803,4 @@ export default function MedicareAdvantagePillarClient() {
     </div>
   );
 }
+

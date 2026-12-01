@@ -141,6 +141,9 @@ export default function ContactClient() {
     try {
       await submitToHubSpot(form);
       setSubmitted(true);
+      try {
+        window.dispatchEvent(new CustomEvent("mip:form-success", { detail: { form: "contact" } }));
+      } catch { /* Tracking must never interrupt a delivered request. */ }
       setForm(EMPTY_FORM);
     } catch (err) {
       console.error("HubSpot submission error:", err);
@@ -455,3 +458,4 @@ export default function ContactClient() {
     </div>
   );
 }
+

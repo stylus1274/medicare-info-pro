@@ -97,6 +97,9 @@ export default function ConsultationForm({ service }: { service?: keyof typeof S
       if (!response.ok || result.success !== true) throw new Error(result.error || "Your request could not be sent. Please call 813-699-5559.");
       setComplete(true); setDetails(EMPTY);
       try {
+        window.dispatchEvent(new CustomEvent("mip:form-success", { detail: { form: "consultation" } }));
+      } catch { /* Tracking must never interrupt a delivered request. */ }
+      try {
         // Send no names, contact details, ZIPs, reasons, or appointment dates to GA4.
         const analytics = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
         if (analytics) analytics("event", mode === "service" ? "client_service_request" : "generate_lead", {
@@ -208,3 +211,4 @@ export default function ConsultationForm({ service }: { service?: keyof typeof S
     `}</style>
   </section>;
 }
+
