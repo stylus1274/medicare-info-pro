@@ -10,13 +10,10 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Phone, ArrowRight, Star, Info, Calculator } from "lucide-react";
+import { Phone, ArrowRight, Info, Calculator } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
-
-const GREG_PHOTO =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310419663028505829/WdenMMm9jE8SydxXzr6dkt/greg-wohl_0f68a894.png";
 
 // 2026 Medicare figures
 const PART_B_PREMIUM = 202.90;
@@ -424,33 +421,50 @@ export default function CostEstimatorClient() {
                     </p>
                   </div>
 
-                  {/* Greg CTA */}
-                  <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 border-2 border-[#f5a800]">
-                        <img src={GREG_PHOTO} alt="Greg Wohl" className="w-full h-full object-cover object-top" />
-                      </div>
-                      <div>
-                        <p className="font-bold text-gray-900 text-sm">Greg Wohl</p>
-                        <p className="text-xs text-gray-500">Licensed Medicare Advisor</p>
-                        <div className="flex gap-0.5 mt-0.5">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-3 h-3 fill-[#f5a800] text-[#f5a800]" />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-xs text-gray-600 mb-3 leading-relaxed">
-                      Want a precise comparison of plans available in Brandon and Hillsborough County? Call Greg for a free consultation.
+                  {/* Plan comparison CTA */}
+                  <section
+                    id="request-plan-comparison"
+                    data-cta="plan-comparison"
+                    data-cta-placement="after-estimate"
+                    aria-labelledby="request-plan-comparison-heading"
+                    className="rounded-2xl border-t-4 border-[#f5a800] bg-[#0d1f5c] p-6 shadow-sm"
+                  >
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#f5a800] mb-3">
+                      Personal help from a licensed agent
                     </p>
-                    <a
-                      href="tel:+18137897700"
-                      className="flex items-center justify-center gap-2 bg-[#0d2d6b] hover:bg-[#0a2558] text-white font-bold px-4 py-3 rounded-xl transition-colors w-full text-sm"
+                    <h2
+                      id="request-plan-comparison-heading"
+                      className="text-2xl font-bold text-white leading-tight mb-4"
+                      style={{ fontFamily: "'Merriweather', serif" }}
                     >
-                      <Phone className="w-4 h-4" />
-                      813-789-7700
-                    </a>
-                  </div>
+                      Put Your Medicare Cost Estimate in Perspective
+                    </h2>
+                    <p className="text-base text-white/90 leading-relaxed mb-6">
+                      Review your estimate with our Brandon team. Get help comparing
+                      premiums, prescription coverage, and out-of-pocket costs for
+                      the plans we represent in your area.
+                    </p>
+                    <div className="flex flex-col gap-3">
+                      <Link
+                        href="/contact/"
+                        data-track="Plan Comparison: Request"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-[#0d1f5c] hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                      >
+                        Request a Plan Comparison
+                      </Link>
+                      <a
+                        href="tel:+18136995559"
+                        data-track="Plan Comparison: Call"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                      >
+                        <Phone size={16} className="shrink-0" aria-hidden="true" />
+                        Call 813-699-5559
+                      </a>
+                    </div>
+                    <p className="text-sm text-white/80 mt-4">
+                      No-cost consultation. No obligation to enroll.
+                    </p>
+                  </section>
 
                   {/* Related */}
                   <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5">
