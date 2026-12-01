@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { Download, Phone } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -88,6 +88,34 @@ export default function Page() {
             <p className="mt-3">Check for unanswered questions and confirm the details that matter most to you. You can keep your plan, compare another option, or confirm the timing for a switch. If you decide to switch, verify when your current coverage ends and the new coverage starts.</p>
             <p className="mt-3">Review the <Link className={link} href={hub}>OEP eligibility rules and deadlines</Link> and the <Link className={link} href="/switch-medicare-advantage-florida/">Florida Medicare Advantage switching guide</Link> before you submit a change.</p>
           </section>
+
+          <section
+                    id="request-plan-comparison"
+                    data-cta="plan-comparison"
+                    data-cta-placement="after-next-steps"
+                    aria-labelledby="request-plan-comparison-heading"
+                    className="scroll-mt-28 rounded-2xl border-t-4 border-[#f5a800] bg-[#0d1f5c] p-6 sm:p-8 shadow-sm"
+                  >
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#f5a800] mb-3">Personal help from a licensed agent</p>
+                    <h2 id="request-plan-comparison-heading" className="text-2xl font-bold text-white leading-tight mb-4" style={{ fontFamily: "'Merriweather', serif" }}>
+                      Talk Through Your Medicare Advantage Plan Comparison
+                    </h2>
+                    <p className="text-base text-white/90 leading-relaxed mb-6">
+                      Have unanswered questions on your worksheet? Our Brandon team can help you review doctors, prescriptions, costs, and enrollment timing for the Medicare Advantage plans we represent.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <Link href="/contact/" data-track="Plan Comparison: Request"
+                        className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-[#0d1f5c] hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        Request a Plan Comparison
+                      </Link>
+                      <a href="tel:+18136995559" data-track="Plan Comparison: Call"
+                        className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        <Phone size={16} className="shrink-0" aria-hidden="true" />
+                        Call 813-699-5559
+                      </a>
+                    </div>
+                    <p className="text-sm text-white/80 mt-4">No-cost consultation. No obligation to enroll.</p>
+                  </section>
 
           <WorksheetLink />
           <p className="text-sm text-gray-600">Reviewed November 13, 2026. See <a className={link} href="https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan">Medicare.gov guidance on choosing and joining a plan</a>.</p>
