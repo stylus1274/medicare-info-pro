@@ -9,6 +9,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import {
   CheckCircle,
   XCircle,
@@ -368,6 +369,8 @@ export default function MedicarePartBClient() {
                 </div>
               </div>
             </section>
+
+              <PlanComparisonCta placement="after-part-b-gap" heading="Compare Options for Your Part B Costs" description="Our Brandon team can explain Part B cost sharing and help you compare the Medicare Advantage and Medicare Supplement plans we represent in your area." />
 
             {/* FAQ */}
             <section id="faq">

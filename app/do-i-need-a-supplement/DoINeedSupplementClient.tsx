@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import MedicareCoverageCta from "@/components/MedicareCoverageCta";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -761,6 +762,8 @@ export default function DoINeedSupplementClient() {
                   <DecisionQuiz />
                 </motion.div>
               </div>
+
+              <PlanComparisonCta placement="after-medigap-quiz" heading="Get Help Comparing Medicare Supplement Options" description="Our Brandon team can help you compare benefits and premiums for the Medigap policies we represent, along with application timing and eligibility questions." />
 
               {/* Medigap Open Enrollment Warning */}
               <div id="open-enrollment">

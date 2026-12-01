@@ -13,6 +13,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import MedicareCoverageCta from "@/components/MedicareCoverageCta";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -563,6 +564,8 @@ export default function UnderstandingPartDClient() {
                   </div>
                 </motion.div>
               </div>
+
+              <PlanComparisonCta placement="after-part-d-selection" heading="Compare Prescription Coverage for Your Medications" description="Our Brandon team can help you review drug coverage, pharmacy networks, and estimated annual costs for the Part D plans we represent in your area." />
 
               {/* Extra Help / LIS */}
               <div id="extra-help">

@@ -7,6 +7,7 @@
    ========================================================================== */
 
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import {
   Phone,
   MapPin,
@@ -242,13 +243,8 @@ export default function AboutClient() {
               </Link>
             ))}
           </div>
-          <div className="text-center mt-8">
-            <a
-              href="tel:8136995559"
-              className="inline-flex items-center gap-2 bg-[#1a3fa8] text-white font-bold px-6 py-3 rounded-xl hover:bg-[#0d2870] transition-colors text-sm"
-            >
-              <Phone className="w-4 h-4" /> Call Any Agent: 813-699-5559
-            </a>
+          <div className="mt-8">
+            <PlanComparisonCta placement="after-team-introduction" heading="Meet Your Team. Explore Your Medicare Options." description="Connect with our Brandon team for help reviewing your coverage needs and comparing the Medicare plans we represent in your area." />
           </div>
         </div>
       </section>

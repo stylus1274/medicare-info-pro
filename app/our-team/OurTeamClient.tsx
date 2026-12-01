@@ -4,6 +4,7 @@
    Design: navy/gold MIP brand, card grid linking to individual profile pages
    ========================================================================== */
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Phone, Award, MapPin, ChevronRight, Users } from "lucide-react";
@@ -229,25 +230,8 @@ export default function OurTeamClient() {
           </div>
         </div>
 
-        {/* CTA Banner */}
-        <div style={{ background: "linear-gradient(135deg, #0d1f5c 0%, #1a3fa8 100%)", padding: "4rem 0" }}>
-          <div className="max-w-[700px] mx-auto px-5 sm:px-8 text-center">
-            <Award size={36} style={{ color: "#f5a800", margin: "0 auto 1rem" }} />
-            <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 800, color: "#fff", marginBottom: "0.75rem", fontFamily: "'Playfair Display', Georgia, serif" }}>
-              Ready to Talk to a Medicare Expert?
-            </h2>
-            <p style={{ color: "#c8d6f5", marginBottom: "2rem", fontSize: "1rem" }}>
-              All consultations are free, with no obligation. Our agents are independent, so we work for you, not the insurance companies.
-            </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/get-started/" style={{ background: "#f5a800", color: "#0d1f5c", borderRadius: 8, padding: "0.85rem 2rem", fontWeight: 700, fontSize: "0.95rem", textDecoration: "none" }}>
-                Schedule a Free Consultation
-              </Link>
-              <a href="tel:8136995559" style={{ background: "rgba(255,255,255,0.1)", color: "#fff", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 8, padding: "0.85rem 2rem", fontWeight: 600, fontSize: "0.95rem", textDecoration: "none" }}>
-                Call 813-699-5559
-              </a>
-            </div>
-          </div>
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-16">
+          <PlanComparisonCta placement="after-team-profiles" heading="Put Our Medicare Team to Work for You" description="Have questions after meeting our agents? Request a no-cost consultation to review your doctors, prescriptions, and coverage priorities with our team." />
         </div>
       </main>
       <Footer />

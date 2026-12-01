@@ -9,6 +9,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import {
   CheckCircle,
   XCircle,
@@ -311,6 +312,8 @@ export default function HMOPlansClient() {
                 </p>
               </div>
             </section>
+
+              <PlanComparisonCta placement="after-hmo-fit" heading="Check Whether an HMO Fits Your Care" description="Get help reviewing your doctors, hospitals, prescriptions, and costs for the Medicare Advantage HMO plans we represent in your area." />
 
             {/* Florida Section */}
             <section id="florida">

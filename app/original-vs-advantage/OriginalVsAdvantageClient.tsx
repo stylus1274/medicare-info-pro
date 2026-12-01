@@ -9,6 +9,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import MedicareCoverageCta from "@/components/MedicareCoverageCta";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -754,6 +755,8 @@ export default function OriginalVsAdvantageClient() {
                   <DecisionQuiz />
                 </motion.div>
               </div>
+
+              <PlanComparisonCta placement="after-coverage-quiz" heading="Talk Through Your Medicare Coverage Choices" description="Review your doctors, prescriptions, travel needs, and budget with our Brandon team. Get help comparing the Medicare plans we represent in your area." />
 
               {/* Who Chooses Each */}
               <div id="who">
