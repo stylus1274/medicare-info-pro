@@ -9,7 +9,7 @@ export const metadata: Metadata = {
  title: { absolute: META_TITLE }, description: DESCRIPTION,
  alternates: { canonical: ARTICLE_URL },
  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
- openGraph: { title: META_TITLE, description: DESCRIPTION, url: ARTICLE_URL, siteName: "Medicare Information Project", type: "article", publishedTime: PUBLISHED, modifiedTime: PUBLISHED, images: [{ url: IMAGE, width: 1536, height: 864, alt: "An older woman and her daughter discussing procedure paperwork with a clinic coordinator. Illustrative image." }] },
+ openGraph: { title: META_TITLE, description: DESCRIPTION, url: ARTICLE_URL, siteName: "Medicare Information Project", type: "article", publishedTime: PUBLISHED, modifiedTime: "2026-12-04", images: [{ url: IMAGE, width: 1536, height: 864, alt: "An older woman and her daughter discussing procedure paperwork with a clinic coordinator. Illustrative image." }] },
  twitter: { card: "summary_large_image", title: META_TITLE, description: DESCRIPTION, images: [IMAGE] },
 };
 
@@ -34,7 +34,7 @@ const POST = {
     {
       "type": "section" as const,
       "heading": "Quick Answer",
-      "content": "Yes, Medicare Part B generally covers approved, medically necessary outpatient surgery. Under Original Medicare, you usually pay the Part B deductible and 20% of the Medicare-approved amount for covered clinician services; hospital outpatient facility copayments and other charges may also apply. Certain preventive procedures have different cost-sharing rules.\n\nBefore scheduling outpatient surgery in Brandon with Medicare, confirm your coverage details, understand any costs, and ask about prior authorization requirements. Check if your procedure is covered under <a href=\"/medicare-part-b/\">Medicare Part B</a> and review how <a href=\"/medicare-supplement-insurance-plans-brandon/\">Medicare Supplement plans in Brandon</a> work alongside Original Medicare."
+      "content": "Yes, Medicare Part B generally covers approved, medically necessary outpatient surgery. Under Original Medicare, you usually pay the Part B deductible and 20% of the Medicare-approved amount for covered clinician services; hospital outpatient facility copayments and other charges may also apply. Certain preventive procedures have different cost-sharing rules.\n\nBefore scheduling outpatient surgery in Brandon with Medicare, confirm your coverage details, understand any costs, and ask about prior authorization requirements. An overnight stay after outpatient surgery does not automatically establish inpatient status. Review <a href=\"/medicare-observation-vs-inpatient-brandon-fl/\">observation versus inpatient status and skilled nursing eligibility</a> if discharge planning may involve rehabilitation. Check if your procedure is covered under <a href=\"/medicare-part-b/\">Medicare Part B</a> and review how <a href=\"/medicare-supplement-insurance-plans-brandon/\">Medicare Supplement plans in Brandon</a> work alongside Original Medicare."
     },
     {
       "type": "keyTakeaways" as const,
@@ -207,7 +207,7 @@ const POST = {
 const articleSchema = {
   "@context": "https://schema.org", "@type": "BlogPosting",
   "@id": `${ARTICLE_URL}#article`, headline: POST.title, description: DESCRIPTION,
-  url: ARTICLE_URL, datePublished: PUBLISHED, dateModified: PUBLISHED,
+  url: ARTICLE_URL, datePublished: PUBLISHED, dateModified: "2026-12-04",
   image: [IMAGE, "https://medicareinfopro.com/images/medicare-outpatient-surgery-cost-planning-brandon.webp"],
   author: { "@type": "Organization", "@id": "https://medicareinfopro.com/#organization", name: "Medicare Information Project", url: "https://medicareinfopro.com/" },
   publisher: { "@id": "https://medicareinfopro.com/#organization" },
@@ -243,3 +243,4 @@ export default function Page() {
     <BlogPostClient post={POST} />
   </>;
 }
+

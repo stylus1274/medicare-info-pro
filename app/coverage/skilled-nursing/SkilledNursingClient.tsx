@@ -38,13 +38,13 @@ const snfDays = [
   {
     days: "Days 1 through 20",
     medicare: "100% of covered services",
-    you: "$0 (after qualifying hospital stay)",
+    you: "$0 daily after the Part A deductible",
     highlight: true,
   },
   {
     days: "Days 21 through 100",
     medicare: "All costs above the daily coinsurance",
-    you: "$212 per day coinsurance (2026)",
+    you: "$217 per day coinsurance (2026)",
     highlight: false,
   },
   {
@@ -62,7 +62,7 @@ const planCoverage = [
     color: "bg-amber-50 border-amber-300",
     badgeColor: "bg-amber-500",
     details:
-      "Medicare Part A covers skilled nursing facility care when you meet three conditions: (1) you have had a qualifying inpatient hospital stay of at least 3 consecutive days, not counting the discharge day; (2) you are admitted to a Medicare-certified SNF within 30 days of that hospital stay; and (3) you need skilled care such as physical therapy, occupational therapy, speech therapy, skilled nursing, or IV medications. Coverage is limited to 100 days per benefit period.",
+      "Part A generally requires a qualifying 3-day inpatient hospital stay, excluding discharge day, followed by SNF admission generally within 30 days. Approved ACO waivers can create exceptions. You must also have available benefit days, need daily skilled care for an eligible condition, and receive it in a Medicare-certified facility. Coverage lasts only while requirements are met, up to 100 days per benefit period.",
   },
   {
     plan: "Medicare Advantage (Part C)",
@@ -70,7 +70,7 @@ const planCoverage = [
     color: "bg-amber-50 border-amber-300",
     badgeColor: "bg-amber-500",
     details:
-      "Medicare Advantage plans must cover SNF care at least as generously as Original Medicare. However, you must use an in-network SNF. If you are discharged from a hospital and the recommended SNF is out of your plan's network, you may face significantly higher costs or need to find an alternative facility. Some plans offer lower daily coinsurance amounts for days 21 through 100 compared to Original Medicare.",
+      "Medicare Advantage covers Medicare-covered SNF services, with plan-specific cost sharing, networks, and authorization requirements. Some plans waive the 3-day inpatient minimum and may charge copayments during the first 20 days. Before transfer, confirm coverage for the exact facility, any required authorization, and your expected copayments with your plan.",
   },
   {
     plan: "Medigap (Medicare Supplement)",
@@ -78,7 +78,7 @@ const planCoverage = [
     color: "bg-green-50 border-green-300",
     badgeColor: "bg-green-600",
     details:
-      "Medigap plans cover the $212 per day coinsurance for SNF days 21 through 100. For a 60-day SNF stay, this represents $8,480 in coinsurance that Medigap Plan G would cover entirely. This is one of the most valuable benefits of a Medigap plan for beneficiaries who face a serious illness or major surgery requiring extended rehabilitation.",
+      "Medigap benefits vary by standardized plan. Plan G covers the SNF coinsurance for Medicare-covered days 21 through 100. For a fully covered 60-day stay in 2026, those 40 coinsurance days total $8,680. Medigap does not make an otherwise ineligible SNF stay covered, and premiums and other costs are separate.",
   },
 ];
 
@@ -91,43 +91,22 @@ const coveredServices = [
   { service: "Medications administered during SNF stay", covered: true },
   { service: "Medical supplies and equipment used in the facility", covered: true },
   { service: "Dietary counseling", covered: true },
-  { service: "Ambulance transportation to and from the SNF (if medically necessary)", covered: true },
+  { service: "Ambulance transport to the nearest needed services unavailable at the SNF, when other transport endangers health", covered: true },
   { service: "Custodial care only (help with bathing, dressing, eating)", covered: false },
   { service: "Long-term nursing home care without skilled need", covered: false },
-  { service: "SNF stay without a qualifying 3-day hospital stay", covered: false },
+  { service: "SNF stay without a qualifying hospital stay when no approved waiver or plan exception applies", covered: false },
   { service: "Care in a non-Medicare-certified facility", covered: false },
   { service: "Personal comfort items (TV, phone, private room upgrade)", covered: false },
 ];
 
 const faqs = [
-  {
-    q: "What is the 3-day hospital stay rule for skilled nursing?",
-    a: "To qualify for Medicare SNF coverage, you must have been admitted as an inpatient to a hospital for at least 3 consecutive days, not counting the day of discharge. Observation status does not count. This is a critical distinction: if your hospital stay is classified as observation rather than inpatient admission, even if you stayed overnight for several days, you will not qualify for Medicare SNF coverage. Always ask your hospital whether you are admitted as an inpatient.",
-  },
-  {
-    q: "What counts as skilled care in a nursing facility?",
-    a: "Skilled care means services that can only be safely and effectively performed by or under the supervision of licensed professionals. Examples include physical therapy after a hip replacement, skilled nursing for wound care or IV antibiotics, occupational therapy to regain daily living skills after a stroke, and speech therapy after a neurological event. Custodial care, such as help with bathing, dressing, and eating, does not qualify as skilled care under Medicare.",
-  },
-  {
-    q: "How long does Medicare cover skilled nursing facility care?",
-    a: "Medicare covers up to 100 days of SNF care per benefit period. Days 1 through 20 are covered at 100% with no coinsurance. Days 21 through 100 require a daily coinsurance of $212 in 2026. After day 100, Medicare pays nothing. A new benefit period begins after you have been out of a hospital or SNF for 60 consecutive days.",
-  },
-  {
-    q: "What is the difference between a skilled nursing facility and a nursing home?",
-    a: "A skilled nursing facility provides short-term, medically necessary skilled care, typically for rehabilitation after a hospital stay. A nursing home, or long-term care facility, provides ongoing custodial care for people who can no longer live independently. Medicare covers SNF care but does not cover long-term nursing home custodial care. Long-term care insurance or Medicaid may cover nursing home costs.",
-  },
-  {
-    q: "Can Medicare stop covering my SNF stay early?",
-    a: "Yes. Medicare can stop covering your SNF stay if your condition no longer requires skilled care, even if you have not reached day 100. The SNF must give you a written notice before stopping Medicare coverage. You have the right to appeal this decision. If you request an appeal before coverage ends, Medicare must continue paying while the appeal is reviewed.",
-  },
-  {
-    q: "Does Medicare cover SNF care for someone with Alzheimer's or dementia?",
-    a: "Medicare may cover a SNF stay for a person with Alzheimer's or dementia if they have a qualifying hospital stay and need skilled care. However, Medicare does not cover long-term memory care or custodial care in a memory care unit. Long-term care insurance or Medicaid is typically needed for ongoing memory care facility costs.",
-  },
-  {
-    q: "What happens after Medicare stops covering my SNF stay?",
-    a: "After day 100, or when Medicare determines skilled care is no longer needed, you are responsible for all SNF costs. If you cannot return home and need continued care, you may need to pay privately, use long-term care insurance, or apply for Medicaid if you meet income and asset requirements. A licensed Medicare advisor can help you understand your options before a SNF stay occurs.",
-  },
+  { q: "What is the 3-day hospital stay rule for skilled nursing?", a: "Original Medicare generally requires at least 3 consecutive inpatient hospital days, excluding the discharge day. Observation and emergency room time before admission do not count. Approved ACO waivers and some Medicare Advantage plans may waive the minimum. Confirm your status and any applicable exception with the hospital and your plan." },
+  { q: "What counts as skilled care in a nursing facility?", a: "Skilled care means services that can only be safely and effectively performed by or under the supervision of licensed professionals. Examples include physical therapy after a hip replacement, skilled nursing for wound care or IV antibiotics, occupational therapy to regain daily living skills after a stroke, and speech therapy after a neurological event. Custodial care, such as help with bathing, dressing, and eating, does not qualify as skilled care under Medicare." },
+  { q: "How long does Medicare cover skilled nursing facility care?", a: "Part A covers eligible SNF care for up to 100 days per benefit period, only while all requirements remain met. In 2026, days 1 through 20 have $0 daily coinsurance after the $1,736 Part A deductible; you do not pay that deductible again if already paid for hospital care in the same benefit period. Days 21 through 100 cost $217 daily. After day 100, you pay all SNF costs. Medicare Advantage cost sharing can differ." },
+  { q: "What is the difference between a skilled nursing facility and a nursing home?", a: "A skilled nursing facility provides short-term, medically necessary skilled care, typically for rehabilitation after a hospital stay. A nursing home, or long-term care facility, provides ongoing custodial care for people who can no longer live independently. Medicare covers SNF care but does not cover long-term nursing home custodial care. Long-term care insurance or Medicaid may cover nursing home costs." },
+  { q: "Can Medicare stop covering my SNF stay early?", a: "Yes. Coverage can end before day 100 if eligibility requirements are no longer met. Skilled care can qualify to maintain a condition or prevent worsening, even without expected improvement. Read your Notice of Medicare Non-Coverage and follow its fast appeal instructions and deadline. Continuing care after the coverage end date may leave you responsible for costs; an appeal does not automatically guarantee payment." },
+  { q: "Does Medicare cover SNF care for someone with Alzheimer's or dementia?", a: "A person with dementia may qualify when they need eligible daily skilled care and meet the other SNF requirements, including the qualifying hospital stay or an applicable exception. Medicare does not cover long-term custodial memory care by itself. Ask the care team about care needs and other payment options." },
+  { q: "What happens after Medicare stops covering my SNF stay?", a: "After day 100, or when Medicare determines skilled care is no longer needed, you are responsible for all SNF costs. If you cannot return home and need continued care, you may need to pay privately, use long-term care insurance, or apply for Medicaid if you meet income and asset requirements. A licensed Medicare advisor can help you understand your options before a SNF stay occurs." }
 ];
 
 const tocItems = [
@@ -185,7 +164,7 @@ export default function SkilledNursingClient() {
                   Quick Answer: Yes, with Conditions
                 </p>
                 <p className="text-sm font-semibold leading-snug text-amber-800">
-                  Medicare covers SNF care for up to 100 days per benefit period. You must have a qualifying 3-day inpatient hospital stay first. Days 1 to 20 are free. Days 21 to 100 cost $212 per day in 2026. A Medigap plan covers that daily coinsurance.
+                  Part A covers eligible SNF care for up to 100 days per benefit period. A 3-day inpatient stay is generally required, with exceptions. In 2026, days 1 to 20 have $0 daily coinsurance after the Part A deductible; days 21 to 100 cost $217 per day. Medigap benefits vary.
                 </p>
               </div>
             </div>
@@ -208,15 +187,15 @@ export default function SkilledNursingClient() {
                     How Medicare SNF Coverage Works
                   </h2>
                   <p className="text-gray-500 text-sm mb-6 border-b border-gray-100 pb-4">
-                    The three conditions you must meet and the day-by-day cost breakdown.
+                    Key eligibility checks, qualifying-stay exceptions, and the day-by-day cost breakdown.
                   </p>
 
                   {/* Three Conditions */}
                   <div className="grid md:grid-cols-3 gap-4 mb-8">
                     {[
-                      { num: "1", title: "Qualifying Hospital Stay", desc: "You must have been admitted as an inpatient to a hospital for at least 3 consecutive days, not counting the discharge day. Observation status does not count." },
-                      { num: "2", title: "Admitted Within 30 Days", desc: "You must be admitted to a Medicare-certified SNF within 30 days of your qualifying hospital discharge." },
-                      { num: "3", title: "Skilled Care Required", desc: "You must need skilled care such as physical therapy, occupational therapy, speech therapy, skilled nursing, or IV medications." },
+                      { num: "1", title: "Qualifying Hospital Stay", desc: "Original Medicare generally requires 3 consecutive inpatient days, excluding discharge day. Observation does not count. Approved waiver or plan exceptions may apply." },
+                      { num: "2", title: "Admitted Within 30 Days", desc: "You generally enter a Medicare-certified SNF within 30 days of hospital discharge. Ask the discharge team to confirm your eligibility." },
+                      { num: "3", title: "Skilled Care Required", desc: "You must need daily skilled care for an eligible condition. Care can help improve or maintain your condition, or prevent or delay worsening." },
                     ].map((cond) => (
                       <motion.div
                         key={cond.num}
@@ -260,9 +239,9 @@ export default function SkilledNursingClient() {
                   <div className="mt-4 bg-amber-50 border border-amber-200 rounded-2xl px-5 py-4 flex items-start gap-3">
                     <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-amber-900 mb-1">Observation Status: A Critical Trap</p>
+                      <p className="font-bold text-amber-900 mb-1">Confirm Your Hospital Admission Status</p>
                       <p className="text-amber-800 text-sm leading-relaxed">
-                        If your hospital classifies your stay as "observation status" rather than an inpatient admission, those days do not count toward the 3-day qualifying stay, even if you slept in a hospital bed for several nights. Always ask your hospital team whether you are formally admitted as an inpatient. If you are placed under observation, you can request to be admitted or ask for a written notice of your status.
+                        Observation days do not count toward the usual 3-day inpatient requirement. Ask the hospital team about your status each day, any qualifying-stay exception, and the notices or appeal instructions that apply. Admission depends on the medical decision and a formal order. Read our <Link href="/medicare-observation-vs-inpatient-brandon-fl/" className="underline font-semibold">observation versus inpatient guide for Brandon residents</Link> before a proposed SNF transfer.
                       </p>
                     </div>
                   </div>
@@ -346,8 +325,9 @@ export default function SkilledNursingClient() {
                     What a SNF Stay Costs in 2026
                   </h2>
                   <p className="text-gray-500 text-sm mb-6 border-b border-gray-100 pb-4">
-                    Real cost examples for common SNF stay lengths.
+                    Illustrations of 2026 SNF daily coinsurance for fully Medicare-covered stays. These exclude the Part A deductible, other services, and policy premiums. Medicare coverage is not guaranteed for the full stay.
                   </p>
+                  <p className="text-sm text-gray-600 mb-4">The 2026 Part A deductible is $1,736 per benefit period. It is not charged again for SNF care if already paid for hospital care in that same period. <a href="https://www.medicare.gov/coverage/skilled-nursing-facility-care" className="text-blue-700 underline">Source: Medicare.gov SNF eligibility and costs</a>.</p>
                   <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm mb-6">
                     <table className="w-full text-sm">
                       <thead>
@@ -359,11 +339,11 @@ export default function SkilledNursingClient() {
                       </thead>
                       <tbody>
                         {[
-                          { stay: "20 days", without: "$0 (days 1-20 free)", with: "$0" },
-                          { stay: "30 days", without: "$212 x 10 = $2,120", with: "$0 (Medigap covers days 21-30)" },
-                          { stay: "60 days", without: "$212 x 40 = $8,480", with: "$0 (Medigap covers days 21-60)" },
-                          { stay: "100 days", without: "$212 x 80 = $16,960", with: "$0 (Medigap covers days 21-100)" },
-                          { stay: "101+ days", without: "Full daily facility cost (often $300-$500+/day)", with: "Full daily facility cost (Medicare stops at day 100)" },
+                          { stay: "20 days", without: "$0 daily SNF coinsurance", with: "$0" },
+                          { stay: "30 days", without: "$217 x 10 = $2,170", with: "$0 (Medigap covers days 21-30)" },
+                          { stay: "60 days", without: "$217 x 40 = $8,680", with: "$0 (Medigap covers days 21-60)" },
+                          { stay: "100 days", without: "$217 x 80 = $17,360", with: "$0 (Medigap covers days 21-100)" },
+                          { stay: "101+ days", without: "Full facility cost; ask for the actual rate", with: "Full daily facility cost (Medicare stops at day 100)" },
                         ].map((row, i) => (
                           <tr key={row.stay} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
                             <td className="px-4 py-3 font-semibold text-gray-800">{row.stay}</td>
@@ -380,7 +360,7 @@ export default function SkilledNursingClient() {
                     <div>
                       <p className="font-bold text-blue-900 mb-1">Medigap Plan G Covers All SNF Coinsurance (Days 21-100)</p>
                       <p className="text-blue-800 text-sm leading-relaxed">
-                        A 60-day SNF stay following hip replacement surgery would cost you $8,380 in daily coinsurance without supplemental coverage. With Medigap Plan G, that cost is $0. This is one of the most financially significant benefits of a Medigap plan.{" "}
+                        For a fully Medicare-covered 60-day SNF stay in 2026, days 21 through 60 total $8,680 in SNF coinsurance. Plan G covers that coinsurance for eligible care. This illustration excludes the hospital deductible, premiums, and other charges; it does not guarantee 60 covered days.{" "}
                         <Link href="/do-i-need-a-supplement/" className="underline font-medium hover:text-blue-900">
                           Learn more about Medigap plans.
                         </Link>
@@ -410,7 +390,7 @@ export default function SkilledNursingClient() {
                         Brandon and the greater Tampa Bay area have numerous Medicare-certified skilled nursing facilities serving Hillsborough County. Following a hospital stay at HCA Florida Brandon Hospital, AdventHealth Brandon, or St. Joseph's Hospital, patients are often discharged to a local SNF for rehabilitation before returning home. Common SNF destinations in the area include facilities in Brandon, Riverview, Valrico, and the broader Tampa Bay region.
                       </p>
                       <p>
-                        If you have a Medicare Advantage plan, your plan's discharge coordinator will typically recommend in-network SNFs. It is important to confirm that the recommended facility is in your plan's network before transfer. If you have Original Medicare with a Medigap plan, you have the flexibility to choose any Medicare-certified SNF in the area without network restrictions.
+                        Ask the hospital discharge planner and your Medicare Advantage plan to confirm the receiving facility, network status, and authorization before transfer. With Original Medicare, check that a Medicare-certified SNF accepts you and that your care meets Medicare coverage requirements. Medigap does not waive those requirements.
                       </p>
                       <p>
                         One of the most common and costly mistakes in the Brandon and Tampa Bay area is assuming that a hospital stay qualifies for SNF coverage without confirming inpatient admission status. Greg Wohl helps local residents understand their Medicare benefits before a health event occurs, so they are prepared when they need care most. Call 813-789-7700 for a no-cost consultation.
@@ -583,7 +563,7 @@ export default function SkilledNursingClient() {
               Get Help Understanding Your Skilled Nursing Benefits
             </h2>
             <p className="text-blue-200 mb-8 max-w-xl mx-auto">
-              A SNF stay can cost $16,760 or more without the right coverage. Greg Wohl helps Brandon and Tampa Bay area residents choose a Medigap or Advantage plan that protects them.
+              A fully Medicare-covered 100-day SNF stay has $17,360 in daily coinsurance in 2026 before supplemental benefits. Other costs may apply. Greg Wohl helps Brandon and Tampa Bay residents compare the plans he represents and understand their benefits.
             </p>
             <a
               href="tel:+18137897700"
@@ -599,3 +579,4 @@ export default function SkilledNursingClient() {
     </>
   );
 }
+

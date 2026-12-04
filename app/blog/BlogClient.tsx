@@ -70,6 +70,18 @@ interface Article {
 
 const ARTICLES: Article[] = [
 {
+  "title": "Medicare Observation vs. Inpatient Status: What Brandon Residents Should Know",
+  "excerpt": "An overnight hospital stay can still be outpatient care. Learn what to ask about admission status, hospital notices, and skilled nursing coverage before discharge.",
+  "category": "Coverage",
+  "date": "December 4, 2026",
+  "readTime": "10 min read",
+  "image": "/images/medicare-observation-vs-inpatient-featured.webp",
+  "slug": "/medicare-observation-vs-inpatient-brandon-fl/",
+  "author": "Medicare Information Project",
+  "live": true,
+  "sortOrder": -8
+},
+{
   "title": "Can You Change Medicare Plans After Open Enrollment?",
   "excerpt": "Missed the fall deadline? Find out which enrollment options may apply, how Medicare Advantage and Part D differ, and where Brandon residents can get help.",
   "category": "Enrollment",
@@ -1481,3 +1493,4 @@ export default function BlogClient() {
     </div>
   );
 }
+

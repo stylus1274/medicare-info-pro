@@ -1,5 +1,8 @@
 // Use documented editorial dates. Omit unknown dates and the shared legacy migration date.
 const editorialDates: Readonly<Record<string, string>> = {
+  "/medicare-part-a": "2026-12-04",
+  "/coverage/skilled-nursing": "2026-12-04",
+  "/medicare-observation-vs-inpatient-brandon-fl": "2026-12-04",
   "/change-medicare-plans-after-open-enrollment": "2026-12-04",
   "/medicare-issues-for-veterans-tampa": "2026-11-25",
   "/best-medicare-plans-for-snowbirds-in-florida": "2026-11-25",
@@ -46,7 +49,7 @@ const editorialDates: Readonly<Record<string, string>> = {
   "/medicare-glp1-bridge-program": "2026-07-17",
   "/medicare-grocery-card": "2026-07-08",
   "/medicare-out-of-pocket-costs": "2026-06-19",
-  "/medicare-outpatient-surgery-coverage-brandon-fl": "2026-11-02",
+  "/medicare-outpatient-surgery-coverage-brandon-fl": "2026-12-04",
   "/medicare-part-d": "2026-10-19",
   "/medicare-prior-authorization-appeals": "2026-08-27",
   "/medicare-secondary-payer-rules": "2026-11-11",
@@ -74,3 +77,4 @@ export function sitemapLastmodXml(path: string): string {
   return date ? `
     <lastmod>${date}</lastmod>` : "";
 }
+
