@@ -30,7 +30,7 @@ const schema = {
   url,
   name: title,
   description,
-  dateModified: "2026-11-13",
+  dateModified: "2026-12-04",
   isPartOf: { "@id": "https://medicareinfopro.com/#website" },
   publisher: { "@id": "https://medicareinfopro.com/#organization" },
 };
@@ -82,6 +82,7 @@ export default function Page() {
 
           <section>
             <h2 className={heading}>Choose Your Next Step</h2>
+            <p className="mt-4">Missed the fall deadline? See <Link className={textLink} href="/change-medicare-plans-after-open-enrollment/">which Medicare plan changes may be available after open enrollment</Link> based on your current coverage.</p>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               {choices.map(({ title, text, href, icon: Icon }) => (
                 <Link key={title} href={href} className="rounded-xl border border-gray-200 p-5 hover:border-blue-400 hover:bg-blue-50">

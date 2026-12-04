@@ -7,7 +7,7 @@ const articleSchema = {
   "headline": "What Is the Medicare Special Enrollment Period and When Can You Use It?",
   "url": "https://medicareinfopro.com/what-is-the-special-enrollment-period/",
   "datePublished": "2026-06-17",
-  "dateModified": "2026-06-17",
+  "dateModified": "2026-12-04",
   "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80",
   "author": {
     "@type": "Person",
@@ -170,7 +170,7 @@ const POST = {
       type: "section" as const,
       heading: "What Is the Special Enrollment Period?",
       content:
-        "When most people turn 65, they have a 7-month <a href='/enrollment-timeline/' class='text-[#1a3fa8] underline underline-offset-2'>Initial Enrollment Period</a> to sign up for <a href='/what-is-medicare/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare</a>. But not everyone enrolls at 65. Some people are still working and covered by employer insurance. Others miss their window entirely. The Special Enrollment Period (SEP) exists to handle these situations.\n\nAn SEP is a time-limited enrollment window that opens when a specific qualifying life event occurs. It allows you to:\n\n<ul><li>Enroll in <a href='/medicare-part-b/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Part B</a> after delaying it due to employer coverage</li><li>Switch from one <a href='/medicare-advantage/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Advantage</a> plan to another</li><li>Drop a Medicare Advantage plan and return to Original Medicare</li><li>Enroll in or change a <a href='/medicare-part-d/' class='text-[#1a3fa8] underline underline-offset-2'>Part D prescription drug plan</a></li></ul>\n\nThe rules differ depending on which part of Medicare you are dealing with and what triggered the SEP. Understanding the distinctions can save you from permanent penalties and coverage gaps.",
+        "Trying to change an existing plan after the fall deadline? Start with <a href='/change-medicare-plans-after-open-enrollment/'>your Medicare plan options after open enrollment</a>, then check whether a qualifying event below applies.\n\nWhen most people turn 65, they have a 7-month <a href='/enrollment-timeline/' class='text-[#1a3fa8] underline underline-offset-2'>Initial Enrollment Period</a> to sign up for <a href='/what-is-medicare/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare</a>. But not everyone enrolls at 65. Some people are still working and covered by employer insurance. Others miss their window entirely. The Special Enrollment Period (SEP) exists to handle these situations.\n\nAn SEP is a time-limited enrollment window that opens when a specific qualifying life event occurs. It allows you to:\n\n<ul><li>Enroll in <a href='/medicare-part-b/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Part B</a> after delaying it due to employer coverage</li><li>Switch from one <a href='/medicare-advantage/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Advantage</a> plan to another</li><li>Drop a Medicare Advantage plan and return to Original Medicare</li><li>Enroll in or change a <a href='/medicare-part-d/' class='text-[#1a3fa8] underline underline-offset-2'>Part D prescription drug plan</a></li></ul>\n\nThe rules differ depending on which part of Medicare you are dealing with and what triggered the SEP. Understanding the distinctions can save you from permanent penalties and coverage gaps.",
     },
     {
       type: "section" as const,

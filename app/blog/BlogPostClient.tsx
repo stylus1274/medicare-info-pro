@@ -19,6 +19,7 @@
 
 import Link from "next/link";
 import MedicareCoverageCta from "@/components/MedicareCoverageCta";
+import PlanComparisonCta from "@/components/PlanComparisonCta";
 import { useState, useEffect, useRef } from "react";
 import {
   ChevronRight,
@@ -127,7 +128,8 @@ type PostSection =
   | { type: "faq"; items: { question: string; answer: string }[] }
   | { type: "proTip"; content: string }
   | { type: "inlineCta"; heading?: string; body?: string }
-  | { type: "coverageCta"; description?: string };
+  | { type: "coverageCta"; description?: string }
+  | { type: "planComparisonCta"; heading: string; description: string; placement: string };
 
 interface RelatedPost {
   title: string;
@@ -482,6 +484,12 @@ export default function BlogPostClient({ post }: Props) {
                     </div>
                   </section>
                 );
+              }
+
+              if (section.type === "planComparisonCta") {
+                return <div key={idx} className="mb-10">
+                  <PlanComparisonCta heading={section.heading} description={section.description} placement={section.placement} />
+                </div>;
               }
 
               if (section.type === "coverageCta") {

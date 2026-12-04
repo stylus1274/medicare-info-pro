@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 const BASE_URL = "https://medicareinfopro.com";
 
 const BLOG_SLUGS = [
+  "/change-medicare-plans-after-open-enrollment",
   "/medicare-outpatient-surgery-coverage-brandon-fl",
   "/after-enrolling-medicare-plan-brandon",
   "/compare-medicare-prescription-costs-brandon",

@@ -3,7 +3,7 @@ import BlogPostClient, { GREG_WOHL } from "../blog/BlogPostClient";
 
 const canonicalUrl = "https://medicareinfopro.com/annual-enrollment-period-guide/";
 const publishedDate = "2023-10-26";
-const modifiedDate = "2026-08-16";
+const modifiedDate = "2026-12-04";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -193,7 +193,7 @@ const POST = {
     {
       type: "section" as const,
       heading: "What Happens If You Miss the December 7 Deadline?",
-      content: `If you miss the AEP deadline, you generally keep your current Medicare Advantage or Part D coverage for the next year, unless you qualify for a Special Enrollment Period because of a qualifying life event. Examples can include moving, losing other qualifying coverage, becoming eligible for Medicaid or Extra Help, or certain plan changes.<br /><br />If you are already enrolled in Medicare Advantage on January 1, a separate <a href='/faqs/medicare-advantage-open-enrollment/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Advantage Open Enrollment Period</a> runs from January 1 through March 31. That window is more limited. It lets eligible Medicare Advantage members switch to another Medicare Advantage plan or return to Original Medicare, but it is not a second AEP for everyone.<br /><br />If your concern is Part D coverage or a potential late-enrollment penalty, review our FAQ on the <a href='/faqs/medicare-part-d-late-enrollment-penalty/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Part D late-enrollment penalty</a> before dropping drug coverage.` ,
+      content: `For a step-by-step breakdown by coverage type, read <a href='/change-medicare-plans-after-open-enrollment/'>Can you change Medicare plans after open enrollment?</a><br /><br />If you miss the AEP deadline, you generally keep your current Medicare Advantage or Part D coverage for the next year, unless you qualify for a Special Enrollment Period because of a qualifying life event. Examples can include moving, losing other qualifying coverage, becoming eligible for Medicaid or Extra Help, or certain plan changes.<br /><br />If you are already enrolled in Medicare Advantage on January 1, a separate <a href='/faqs/medicare-advantage-open-enrollment/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Advantage Open Enrollment Period</a> runs from January 1 through March 31. That window is more limited. It lets eligible Medicare Advantage members switch to another Medicare Advantage plan or return to Original Medicare, but it is not a second AEP for everyone.<br /><br />If your concern is Part D coverage or a potential late-enrollment penalty, review our FAQ on the <a href='/faqs/medicare-part-d-late-enrollment-penalty/' class='text-[#1a3fa8] underline underline-offset-2'>Medicare Part D late-enrollment penalty</a> before dropping drug coverage.` ,
     },
     {
       type: "summary" as const,

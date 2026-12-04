@@ -70,6 +70,18 @@ interface Article {
 
 const ARTICLES: Article[] = [
 {
+  "title": "Can You Change Medicare Plans After Open Enrollment?",
+  "excerpt": "Missed the fall deadline? Find out which enrollment options may apply, how Medicare Advantage and Part D differ, and where Brandon residents can get help.",
+  "category": "Enrollment",
+  "date": "December 4, 2026",
+  "readTime": "9 min read",
+  "image": "/images/change-medicare-plans-featured.webp",
+  "slug": "/change-medicare-plans-after-open-enrollment/",
+  "author": "Medicare Information Project",
+  "live": true,
+  "sortOrder": -7
+},
+{
   "title": "Medicare Outpatient Surgery Coverage in Brandon: What You Need to Know",
   "excerpt": "Planning outpatient surgery in Brandon? Learn what to confirm about Medicare coverage, facility fees, authorization, and estimated costs before scheduling.",
   "category": "Coverage",
