@@ -115,7 +115,7 @@ const POST: ComponentProps<typeof BlogPostClient>["post"] = {
     {
       "type": "section",
       "heading": "Get Help Comparing Prescription Coverage in Brandon",
-      "content": "Medicare Information Project helps Brandon residents and neighbors in Riverview, Valrico, and Seffner review Medicare coverage. Bring your medication list, pharmacy details, current plan information, and ANOC. Our team can help compare the plans we represent and identify coverage questions to confirm.\n\nAppointments are available at <strong>915 Oakfield Dr, Suite A, Brandon, FL 33511</strong>, by appointment only. Call <a href=\"tel:+18136995559\">813-699-5559</a> or request <a href=\"/medicare-enrollment-assistance-brandon/\">Medicare enrollment assistance in Brandon</a>.\n\n<strong><a href=\"/get-started/\">Explore Medicare Options</a></strong>\n\nYou can also explore our <a href=\"/medicare-brandon-fl/\">Medicare resources for Brandon residents</a>. Allow time to resolve questions before the <u>December 7, 2026</u> AEP deadline for changes beginning <u>January 1, 2027</u>."
+      "content": "Medicare Information Project helps Brandon residents and neighbors in Riverview, Valrico, and Seffner review Medicare coverage. Bring your medication list, pharmacy details, current plan information, and ANOC. Our team can help compare the plans we represent and identify coverage questions to confirm.\n\nAppointments are available at <strong>915 Oakfield Dr, Suite A, Brandon, FL 33511</strong>, by appointment only. Call <a href=\"tel:+18136995559\">813-699-5559</a> or request <a href=\"/medicare-enrollment-assistance-brandon/\">Medicare enrollment assistance in Brandon</a>.\n\n<strong><span class=\"inline-block\" data-cta=\"plan-comparison\" data-cta-placement=\"coverage-inline\"><a href=\"/get-started/\" data-track=\"Plan Comparison: Request\">Compare Plans</a></span></strong>\n\nYou can also explore our <a href=\"/medicare-brandon-fl/\">Medicare resources for Brandon residents</a>. Allow time to resolve questions before the <u>December 7, 2026</u> AEP deadline for changes beginning <u>January 1, 2027</u>."
     },
     {
       "type": "faq",
@@ -273,3 +273,4 @@ export default function Page() {
     <BlogPostClient post={POST} />
   </>;
 }
+

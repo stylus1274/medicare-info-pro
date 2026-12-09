@@ -66,9 +66,9 @@ const linkClass = "text-[#1a3fa8] font-semibold underline underline-offset-4 hov
 function ReviewButtons({ centered = false }: { centered?: boolean }) {
   return (
     <div className={`flex flex-col sm:flex-row gap-3 ${centered ? "justify-center" : ""}`}>
-      <Link href={callbackHref} className="inline-flex items-center justify-center gap-2 bg-[#f5a800] text-[#0d2260] font-bold px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-        Request a Free Plan Review
-      </Link>
+      <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement={centered ? "consulting-bottom" : "consulting-hero"}><Link href={callbackHref} className="inline-flex items-center justify-center gap-2 bg-[#f5a800] text-white font-bold px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" data-track="Plan Comparison: Request">
+        Compare Plans
+      </Link></span>
       <a href={phoneHref} className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors">
         <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />813-699-5559
       </a>
@@ -179,7 +179,7 @@ export default function ConsultingPage() {
                 <ShieldCheck className="w-9 h-9 text-[#f5a800] mb-4" aria-hidden="true" />
                 <h2 className="font-serif text-2xl font-bold mb-3 [text-wrap:balance]">Talk With Our Brandon Medicare Team</h2>
                 <p className="text-blue-100 leading-relaxed mb-5">Get help from a licensed, independent insurance agent. Ask about your current coverage and the options we represent.</p>
-                <Link href={callbackHref} className="block text-center bg-[#f5a800] text-[#0d2260] font-bold px-4 py-3 rounded-lg hover:bg-amber-400 transition-colors mb-3">Request a Free Plan Review</Link>
+                <span className="block w-full" data-cta="plan-comparison" data-cta-placement="consulting-sidebar"><Link href={callbackHref} className="block text-center bg-[#f5a800] text-white font-bold px-4 py-3 rounded-lg hover:bg-amber-400 transition-colors mb-3" data-track="Plan Comparison: Request">Compare Plans</Link></span>
                 <a href={phoneHref} className="flex items-center justify-center gap-2 border border-blue-300 text-white font-semibold px-4 py-3 rounded-lg hover:bg-blue-800"><Phone className="w-4 h-4" aria-hidden="true" />813-699-5559</a>
                 <Link href="/our-team/" className="inline-flex items-center gap-2 text-white underline underline-offset-4 mt-5 text-sm">Meet Our Licensed Agents<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
                 <p className="text-blue-100 text-sm mt-5 leading-relaxed">No consultation fee. Agents are compensated by insurance carriers. Plan premiums and other coverage costs still apply.</p>
@@ -214,3 +214,4 @@ export default function ConsultingPage() {
     </div>
   );
 }
+

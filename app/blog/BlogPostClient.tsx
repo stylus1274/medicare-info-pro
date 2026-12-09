@@ -675,12 +675,15 @@ export default function BlogPostClient({ post }: Props) {
                   <Phone size={15} aria-hidden="true" />
                   813-699-5559
                 </a>
+                <span className="block w-full" data-cta={["Explore Medicare Options", "Request a Plan Comparison"].includes(post.consultation?.label ?? "") ? "plan-comparison" : undefined} data-cta-placement={["Explore Medicare Options", "Request a Plan Comparison"].includes(post.consultation?.label ?? "") ? "article-sidebar" : undefined}>
                 <Link
                   href={post.consultation?.href ?? "/do-i-need-a-supplement"}
+                  data-track={["Explore Medicare Options", "Request a Plan Comparison"].includes(post.consultation?.label ?? "") ? "Plan Comparison: Request" : undefined}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/40 text-white font-semibold text-[0.875rem] hover:bg-white/10 transition-colors w-full justify-center"
                 >
-                  {post.consultation?.label ?? "Do I Need a Supplement?"} <ArrowRight size={13} aria-hidden="true" />
+                  {["Explore Medicare Options", "Request a Plan Comparison"].includes(post.consultation?.label ?? "") ? "Compare Plans" : post.consultation?.label ?? "Do I Need a Supplement?"} <ArrowRight size={13} aria-hidden="true" />
                 </Link>
+                </span>
               </div>
 
               {/* Quick Facts */}
@@ -739,3 +742,4 @@ export default function BlogPostClient({ post }: Props) {
     </div>
   );
 }
+

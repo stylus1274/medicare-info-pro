@@ -564,11 +564,12 @@ export default function Header() {
               <div className="pt-4 border-t border-gray-100 space-y-3">
                 <Link
                   href="/get-started/"
+                  data-track="Header: Compare Plans"
                   className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-white"
                   style={{ fontSize: "1rem" }}
                   onClick={() => setMobileOpen(false)}
                 >
-                  Get Started <ArrowRight size={16} />
+                  Compare Plans <ArrowRight size={16} />
                 </Link>
                 <a
                   href="tel:+18136995559"
@@ -585,3 +586,4 @@ export default function Header() {
     </>
   );
 }
+

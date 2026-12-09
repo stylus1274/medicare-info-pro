@@ -223,12 +223,12 @@ export default function CompareMedicarePlansTemplate({ data }: { data: CityData 
               >
                 <Phone size={16} /> Call 813-699-5559
               </a>
-              <Link
+              <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="comparison-hero"><Link
                 href="/get-started/"
                 className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/20 transition-colors border border-white/20"
-              >
-                Free Plan Comparison <ArrowRight size={15} />
-              </Link>
+               data-track="Plan Comparison: Request">
+                Compare Plans <ArrowRight size={15} />
+              </Link></span>
             </div>
           </div>
         </section>
@@ -392,12 +392,12 @@ export default function CompareMedicarePlansTemplate({ data }: { data: CityData 
                 <p className="text-gray-700 leading-relaxed mb-6">
                   Unlike captive agents who only represent one company, our advisors are free to recommend any plan from any carrier. Our compensation is the same regardless of which plan you choose.
                 </p>
-                <Link
+                <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="comparison-carriers"><Link
                   href="/get-started/"
                   className="inline-flex items-center gap-2 bg-[#1a3fa8] text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-[#152f82] transition-colors text-sm"
-                >
-                  Compare Plans With an Agent <ArrowRight size={14} />
-                </Link>
+                 data-track="Plan Comparison: Request">
+                  Compare Plans <ArrowRight size={14} />
+                </Link></span>
               </div>
               <div>
                 <div className="bg-white border border-gray-200 rounded-2xl p-6">
@@ -540,12 +540,12 @@ export default function CompareMedicarePlansTemplate({ data }: { data: CityData 
               >
                 <Phone size={17} /> Call 813-699-5559
               </a>
-              <Link
+              <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="comparison-bottom"><Link
                 href="/get-started/"
                 className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-white/20 transition-colors border border-white/20 text-base"
-              >
-                Schedule a Free Consultation <ArrowRight size={16} />
-              </Link>
+               data-track="Plan Comparison: Request">
+                Compare Plans <ArrowRight size={16} />
+              </Link></span>
             </div>
             <p className="text-blue-300/60 text-xs mt-6">
               We do not offer every plan available in your area. We currently represent 17 organizations which offer 149 products in your area. Please contact Medicare.gov, 1-800-MEDICARE, or your local SHIP for information on all options.
@@ -558,3 +558,4 @@ export default function CompareMedicarePlansTemplate({ data }: { data: CityData 
     </>
   );
 }
+

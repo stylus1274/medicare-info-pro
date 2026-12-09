@@ -141,10 +141,11 @@ export default function SNPPlansClient() {
 
       <aside className="w-full lg:w-64 shrink-0 space-y-6 lg:sticky lg:top-28 lg:self-start" aria-label="SNP resources">
         <div className="rounded-xl border border-gray-200 p-5 shadow-sm"><h2 className="text-sm font-bold uppercase text-gray-500 mb-3">On This Page</h2><nav aria-label="Article sections" className="space-y-1">{TOC.map(x => <a key={x.id} href={`#${x.id}`} className="block py-2 text-sm text-gray-700 hover:text-[#1a3fa8] hover:underline">{x.label}</a>)}</nav></div>
-        <div className="rounded-xl bg-[#0d1f5c] text-white p-5"><p className="font-bold text-lg">Get Help Comparing SNP Options</p><p className="text-sm text-white/80 mt-3 leading-relaxed">Talk through the plans we represent for your eligibility, providers, and prescriptions.</p><Link href="/get-started/" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 w-full rounded-lg bg-[#f5a800] px-4 py-3 font-bold text-[#0d1f5c]">Explore Medicare Options <ArrowRight size={16} aria-hidden="true" /></Link></div>
+        <div className="rounded-xl bg-[#0d1f5c] text-white p-5"><p className="font-bold text-lg">Get Help Comparing SNP Options</p><p className="text-sm text-white/80 mt-3 leading-relaxed">Talk through the plans we represent for your eligibility, providers, and prescriptions.</p><span className="block w-full" data-cta="plan-comparison" data-cta-placement="coverage-sidebar"><Link href="/get-started/" className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 w-full rounded-lg bg-[#f5a800] px-4 py-3 font-bold text-white" data-track="Plan Comparison: Request">Compare Plans <ArrowRight size={16} aria-hidden="true" /></Link></span></div>
         <div className="rounded-xl border border-gray-200 p-5"><h2 className="font-bold text-gray-900 mb-3 flex gap-2 items-center"><CheckCircle size={17} aria-hidden="true" /> Before You Choose</h2><ul className="list-disc pl-4 space-y-2 text-sm text-gray-700"><li>Plan-specific eligibility</li><li>Doctor and facility network</li><li>Prescription and pharmacy costs</li><li>Medicaid coverage alignment</li><li>Enrollment and start dates</li></ul></div>
       </aside>
     </div>
     <Footer />
   </div>;
 }
+

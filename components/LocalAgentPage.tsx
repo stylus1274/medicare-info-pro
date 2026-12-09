@@ -98,7 +98,8 @@ export default function LocalAgentPage({ config }: { config: LocalPageConfig }) 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const pathname = usePathname();
   const typeLabel = PAGE_TYPE_LABELS[config.pageType];
-  const ctaLabel = config.ctaLabel ?? PAGE_TYPE_CTA[config.pageType];
+  const isComparisonCta = ["agent", "local-agent", "insurance-agent", "consulting", "brokers", "broker"].includes(config.pageType);
+  const ctaLabel = isComparisonCta ? "Compare Plans" : config.ctaLabel ?? PAGE_TYPE_CTA[config.pageType];
   const localCallbackHref = `/local-consultation?${new URLSearchParams({
     city: config.city,
     service: typeLabel,
@@ -131,12 +132,12 @@ export default function LocalAgentPage({ config }: { config: LocalPageConfig }) 
                 {config.subheadline}
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link
+                <span className={isComparisonCta ? "inline-flex [&>a]:w-full" : "contents"} data-cta={isComparisonCta ? "plan-comparison" : undefined} data-cta-placement={isComparisonCta ? "local-agent-hero" : undefined}><Link
                   href={localCallbackHref}
                   className="inline-flex items-center justify-center gap-2 bg-[#f5a800] text-white font-bold px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors"
-                >
+                 data-track={isComparisonCta ? "Plan Comparison: Request" : undefined}>
                   {ctaLabel}
-                </Link>
+                </Link></span>
                 <a
                   href="tel:8136995559"
                   className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors"
@@ -262,9 +263,9 @@ export default function LocalAgentPage({ config }: { config: LocalPageConfig }) 
                     </li>
                   ))}
                 </ol>
-                <Link href={localCallbackHref} className="inline-flex items-center justify-center rounded-lg bg-[#f5a800] px-6 py-3 mt-6 font-bold text-white hover:bg-amber-400 transition-colors">
+                <span className={isComparisonCta ? "inline-flex [&>a]:w-full" : "contents"} data-cta={isComparisonCta ? "plan-comparison" : undefined} data-cta-placement={isComparisonCta ? "local-agent-process" : undefined}><Link href={localCallbackHref} className="inline-flex items-center justify-center rounded-lg bg-[#f5a800] px-6 py-3 mt-6 font-bold text-white hover:bg-amber-400 transition-colors" data-track={isComparisonCta ? "Plan Comparison: Request" : undefined}>
                   {ctaLabel}
-                </Link>
+                </Link></span>
               </section>
             )}
 
@@ -413,12 +414,12 @@ export default function LocalAgentPage({ config }: { config: LocalPageConfig }) 
               <p className="text-blue-100 text-sm leading-relaxed mb-5">
                 {config.agent?.description ?? `Meet with a licensed agent serving ${config.city} and ${config.county}. Free consultations by appointment.`}
               </p>
-              <Link
+              <span className={isComparisonCta ? "block w-full" : "contents"} data-cta={isComparisonCta ? "plan-comparison" : undefined} data-cta-placement={isComparisonCta ? "local-agent-sidebar" : undefined}><Link
                 href={localCallbackHref}
                 className="block text-center bg-[#f5a800] text-white font-bold px-4 py-3 rounded-lg hover:bg-amber-400 transition-colors mb-3"
-              >
+               data-track={isComparisonCta ? "Plan Comparison: Request" : undefined}>
                 {ctaLabel}
-              </Link>
+              </Link></span>
               <a
                 href="tel:8136995559"
                 className="flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-blue-800 transition-colors text-sm"
@@ -480,15 +481,15 @@ export default function LocalAgentPage({ config }: { config: LocalPageConfig }) 
             Ready to Find the Right Medicare Plan in {config.city}?
           </h2>
           <p className="text-blue-200 mb-6">
-            Free consultations by phone, video, or in person. No pressure, no obligation.
+            {isComparisonCta ? "Compare the plans we represent with a licensed agent by phone, video, or in person. No-cost consultation. No obligation to enroll." : "Free consultations by phone, video, or in person. No pressure, no obligation."}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
+            <span className={isComparisonCta ? "inline-flex [&>a]:w-full" : "contents"} data-cta={isComparisonCta ? "plan-comparison" : undefined} data-cta-placement={isComparisonCta ? "local-agent-bottom" : undefined}><Link
               href={localCallbackHref}
               className="inline-flex items-center justify-center bg-[#f5a800] text-white font-bold px-8 py-3 rounded-lg hover:bg-amber-400 transition-colors"
-            >
+             data-track={isComparisonCta ? "Plan Comparison: Request" : undefined}>
               {ctaLabel}
-            </Link>
+            </Link></span>
             <a
               href="tel:8136995559"
               className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-800 transition-colors"
@@ -504,3 +505,4 @@ export default function LocalAgentPage({ config }: { config: LocalPageConfig }) 
     </div>
   );
 }
+

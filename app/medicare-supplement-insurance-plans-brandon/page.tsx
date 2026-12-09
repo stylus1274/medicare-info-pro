@@ -41,7 +41,7 @@ export default function Page() {
         <div className={styles.heroCopy}><p className={styles.eyebrow}><MapPin size={16} /> LOCAL HELP WITH MEDIGAP</p>
           <h1>Medicare Supplement Plans in Brandon, FL</h1>
           <p className={styles.intro}>Compare coverage alongside Original Medicare with a licensed local agent. Medicare Information Project helps you understand plan benefits, request current premiums, and check enrollment requirements before you decide.</p>
-          <div className={styles.actions}><a className={styles.primary} href="#consultation">Compare My Supplement Options <ArrowRight size={18} /></a><a className={styles.secondary} href="#callback">Request a Callback <Phone size={18} /></a></div>
+          <div className={styles.actions}><span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="supplement-brandon-hero"><a className={styles.primary} href="#consultation" data-track="Plan Comparison: Request">Compare Plans <ArrowRight size={18} /></a></span><a className={styles.secondary} href="#callback">Request a Callback <Phone size={18} /></a></div>
           <p className={styles.small}>No-cost consultations. We compare the policies we represent. No obligation to enroll.</p>
         </div><div className={styles.heroPhoto}><img src="/images/aep-plan-review-hero.webp" alt="A couple discussing insurance choices with an advisor" width="1672" height="941" fetchPriority="high" /></div>
       </div></section>
@@ -102,3 +102,4 @@ export default function Page() {
     </main><Footer />
   </div>;
 }
+

@@ -105,12 +105,12 @@ export default function MedicareConsultingServicesTampaClient() {
                 Independent Medicare consulting for Tampa residents. We educate first, then help you choose. No pressure, no cost, no affiliation with any insurance company.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link
+                <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="local-tampa-1"><Link
                   href="/get-started/"
                   className="inline-flex items-center justify-center gap-2 bg-[#f5a800] text-white font-bold px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors"
-                >
-                  Schedule Free Consultation
-                </Link>
+                 data-track="Plan Comparison: Request">
+                  Compare Plans
+                </Link></span>
                 <a
                   href="tel:8136995559"
                   className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors"
@@ -301,12 +301,12 @@ export default function MedicareConsultingServicesTampaClient() {
               <p className="text-blue-100 text-sm leading-relaxed mb-5">
                 Questions about Medicare in Tampa? I offer free, no-pressure consulting sessions by phone, video, or in person.
               </p>
-              <Link
+              <span className="block w-full" data-cta="plan-comparison" data-cta-placement="local-tampa-2"><Link
                 href="/get-started/"
                 className="block text-center bg-[#f5a800] text-white font-bold px-4 py-3 rounded-lg hover:bg-amber-400 transition-colors mb-3"
-              >
-                Schedule Free Consultation
-              </Link>
+               data-track="Plan Comparison: Request">
+                Compare Plans
+              </Link></span>
               <a
                 href="tel:8136995559"
                 className="flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-blue-800 transition-colors text-sm"
@@ -367,12 +367,12 @@ export default function MedicareConsultingServicesTampaClient() {
             Serving Tampa and the entire Tampa Bay area. No pressure, no cost, no obligation.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
+            <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="local-tampa-3"><Link
               href="/get-started/"
               className="inline-flex items-center justify-center bg-[#f5a800] text-white font-bold px-8 py-3 rounded-lg hover:bg-amber-400 transition-colors"
-            >
-              Schedule Free Consultation
-            </Link>
+             data-track="Plan Comparison: Request">
+              Compare Plans
+            </Link></span>
             <a
               href="tel:8136995559"
               className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-800 transition-colors"
@@ -389,3 +389,4 @@ export default function MedicareConsultingServicesTampaClient() {
     </>
   );
 }
+

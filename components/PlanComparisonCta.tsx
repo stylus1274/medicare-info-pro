@@ -25,8 +25,8 @@ export default function PlanComparisonCta({ placement, heading, description }: P
       <p className="text-base text-white/90 leading-relaxed mb-6">{description}</p>
       <div className="flex flex-col sm:flex-row gap-3">
         <Link href="/contact/" data-track="Plan Comparison: Request"
-          className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-[#0d1f5c] hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          Request a Plan Comparison
+          className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-white hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          Compare Plans
         </Link>
         <a href="tel:+18136995559" data-track="Plan Comparison: Call"
           className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/60 px-5 py-3 text-center text-sm font-bold text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
@@ -38,3 +38,4 @@ export default function PlanComparisonCta({ placement, heading, description }: P
     </section>
   );
 }
+

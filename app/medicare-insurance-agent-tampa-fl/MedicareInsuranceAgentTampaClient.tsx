@@ -168,12 +168,12 @@ export default function MedicareInsuranceAgentTampaClient() {
                 Independent, licensed Medicare agents serving Tampa and the greater Tampa Bay area. We compare plans from every major carrier so you get the right coverage at the lowest cost.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link
+                <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="local-tampa-1"><Link
                   href={TAMPA_AGENT_CALLBACK_HREF}
                   className="inline-flex items-center justify-center gap-2 bg-[#f5a800] text-white font-bold px-6 py-3 rounded-lg hover:bg-amber-400 transition-colors"
-                >
-                  Schedule Free Consultation
-                </Link>
+                 data-track="Plan Comparison: Request">
+                  Compare Plans
+                </Link></span>
                 <a
                   href="tel:8136995559"
                   className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-800 transition-colors"
@@ -368,12 +368,12 @@ export default function MedicareInsuranceAgentTampaClient() {
               <p className="text-blue-100 text-sm leading-relaxed mb-5">
                 Have questions about Medicare in Tampa? I offer free, no-pressure consultations by phone, video, or in person.
               </p>
-              <Link
+              <span className="block w-full" data-cta="plan-comparison" data-cta-placement="local-tampa-2"><Link
                 href={TAMPA_AGENT_CALLBACK_HREF}
                 className="block text-center bg-[#f5a800] text-white font-bold px-4 py-3 rounded-lg hover:bg-amber-400 transition-colors mb-3"
-              >
-                Schedule Free Consultation
-              </Link>
+               data-track="Plan Comparison: Request">
+                Compare Plans
+              </Link></span>
               <a
                 href="tel:8136995559"
                 className="flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-blue-800 transition-colors text-sm"
@@ -449,12 +449,12 @@ export default function MedicareInsuranceAgentTampaClient() {
             Our licensed agents serve Tampa and the entire Tampa Bay area. Free consultations, no pressure, no cost.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
+            <span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="local-tampa-3"><Link
               href={TAMPA_AGENT_CALLBACK_HREF}
               className="inline-flex items-center justify-center bg-[#f5a800] text-white font-bold px-8 py-3 rounded-lg hover:bg-amber-400 transition-colors"
-            >
-              Schedule Free Consultation
-            </Link>
+             data-track="Plan Comparison: Request">
+              Compare Plans
+            </Link></span>
             <a
               href="tel:8136995559"
               className="inline-flex items-center justify-center gap-2 border border-blue-400 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-800 transition-colors"
@@ -471,3 +471,4 @@ export default function MedicareInsuranceAgentTampaClient() {
     </>
   );
 }
+
