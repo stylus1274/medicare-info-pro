@@ -450,7 +450,7 @@ export default function CostEstimatorClient() {
                         data-track="Plan Comparison: Request"
                         className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-[#0d1f5c] hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                       >
-                        Request a Plan Comparison
+                        Compare Plans
                       </Link>
                       <a
                         href="tel:+18136995559"

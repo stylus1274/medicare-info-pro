@@ -445,7 +445,7 @@ export default function MedicareAdvantagePillarClient() {
                   data-track="Plan Comparison: Request"
                   className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#f5a800] px-5 py-3 text-center text-sm font-bold text-[#0d1f5c] hover:bg-amber-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
-                  Request a Plan Comparison
+                  Compare Plans
                   <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
                 </Link>
                 <a
