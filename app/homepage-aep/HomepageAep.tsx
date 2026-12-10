@@ -48,12 +48,12 @@ const webpageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://medicareinfopro.com/#webpage",
-  name: "Annual Enrollment Period Medicare Help in Brandon, FL",
+  name: "Compare Medicare Plans in Brandon, FL",
   url: "https://medicareinfopro.com/",
   about: { "@id": "https://medicareinfopro.com/#organization" },
   publisher: { "@id": "https://medicareinfopro.com/#organization" },
   isPartOf: { "@id": "https://medicareinfopro.com/#website" },
-  description: "Annual Enrollment Period Medicare plan review help from independent agents in Brandon, FL.",
+  description: "Compare Medicare plans with independent licensed agents in Brandon, FL. Personal guidance and no-cost consultations.",
 };
 
 const websiteSchema = {
@@ -81,22 +81,22 @@ export default function HomepageAep({ preview = false }: { preview?: boolean }) 
     : webpageSchema;
   return <div className={styles.page}>
     <a className={styles.skip} href="#main-content">Skip to content</a>
-    <div className={styles.aepAnnouncement} aria-label="Annual Enrollment Period announcement">
+    <div className={styles.aepAnnouncement} aria-label="Medicare coverage assistance announcement">
       <div className={styles.aepAnnouncementTrack}>
         <div className={styles.aepAnnouncementGroup}>
-          <span>Annual Enrollment Period is Here. Learn More About Your Options.</span>
+          <span>Explore Your Medicare Coverage Options. Get Local Help in Brandon.</span>
           <a href="#consultation">Talk to a Medicare Specialist</a>
         </div>
         <div className={styles.aepAnnouncementGroup} aria-hidden="true">
-          <span>Annual Enrollment Period is Here. Learn More About Your Options.</span>
+          <span>Explore Your Medicare Coverage Options. Get Local Help in Brandon.</span>
           <a href="#consultation" tabIndex={-1}>Talk to a Medicare Specialist</a>
         </div>
         <div className={styles.aepAnnouncementGroup} aria-hidden="true">
-          <span>Annual Enrollment Period is Here. Learn More About Your Options.</span>
+          <span>Explore Your Medicare Coverage Options. Get Local Help in Brandon.</span>
           <a href="#consultation" tabIndex={-1}>Talk to a Medicare Specialist</a>
         </div>
         <div className={styles.aepAnnouncementGroup} aria-hidden="true">
-          <span>Annual Enrollment Period is Here. Learn More About Your Options.</span>
+          <span>Explore Your Medicare Coverage Options. Get Local Help in Brandon.</span>
           <a href="#consultation" tabIndex={-1}>Talk to a Medicare Specialist</a>
         </div>
       </div>
@@ -109,8 +109,8 @@ export default function HomepageAep({ preview = false }: { preview?: boolean }) 
       <section className={styles.hero}>
         <div className={styles.wrap + " " + styles.heroGrid}>
           <div className={styles.heroCopy}><p className={styles.eyebrow}><MapPin size={16} /> BRANDON ROOTS. TAMPA BAY REACH.</p>
-            <h1>Annual Enrollment Is Here.<span className={styles.heroHeadingSupport}>Let’s Review Your Medicare Options.</span></h1>
-            <p className={styles.intro}>Medicare Annual Enrollment runs <u>October 15 through December 7, 2026</u>. Review your Medicare Advantage or Part D coverage for <u>January 1, 2027</u>.</p>
+            <h1>Compare Medicare Plans in Brandon, FL.<span className={styles.heroHeadingSupport}>Personal Guidance. Local Support.</span></h1>
+            <p className={styles.intro}>Get help comparing the Medicare Advantage, Medicare Supplement, and Part D plans we represent around your doctors, prescriptions, and budget. No-cost consultations with local licensed agents.</p>
             <div className={styles.actions}><span className="inline-flex [&>a]:w-full" data-cta="plan-comparison" data-cta-placement="homepage-hero"><a className={styles.primary} href="#consultation" data-track="Plan Comparison: Request">Compare Plans <ArrowRight size={18} /></a></span><a className={styles.secondary} href="#callback">Request a Callback <Phone size={18} /></a></div>
             <p className={styles.small}>Phone, video, or an appointment at our Brandon office.</p>
           </div>
